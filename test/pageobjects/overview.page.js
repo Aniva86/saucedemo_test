@@ -1,22 +1,22 @@
-const { $ } = require('@wdio/globals')
+const {$} = require('@wdio/globals')
 const Page = require('./page');
 
 class OverviewPage extends Page {
-    
-    get checkoutSummaryContainer(){
-        return $ ('.checkout_summary_container') 
+
+    get checkoutSummaryContainer() {
+        return $('.checkout_summary_container')
     }
 
-     get firstProductPrice() {
+    get firstProductPrice() {
         return $('.inventory_item_price')
     }
 
-    get FinishButton(){
-        return $ ('#finish')
+    get FinishButton() {
+        return $('#finish')
     }
 
-    async finishClick (){
-        await this.FinishButton.click ()
+    async finishClick() {
+        await this.FinishButton.click()
     }
 }
 

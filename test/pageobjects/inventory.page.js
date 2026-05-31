@@ -1,4 +1,4 @@
-const { $ } = require('@wdio/globals')
+const {$} = require('@wdio/globals')
 const Page = require('./page');
 
 /**
@@ -25,7 +25,7 @@ class InventoryPage extends Page {
     }
 
     async openMenu() {
-       await  this.burgerButton.click()
+        await this.burgerButton.click()
     }
 
     get menuItems() {
@@ -90,15 +90,12 @@ class InventoryPage extends Page {
     }
 
     async openCart() {
-       await  this.CartButton.click()
+        await this.CartButton.click()
     }
 
     get firstProductPrice() {
         return $('.inventory_item_price')
     }
-
 }
 
 module.exports = new InventoryPage();
-
-

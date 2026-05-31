@@ -4,12 +4,10 @@ const InventoryPage = require('../pageobjects/inventory.page')
 const loginPage = require('../pageobjects/login.page')
 const FooterComponent = require('../pageobjects/components/footer.component')
 const CartPage = require('../pageobjects/cart.page')
-const inventoryPage = require('../pageobjects/inventory.page')
 const cartPage = require('../pageobjects/cart.page')
 const CheckoutPage = require('../pageobjects/checkout.page')
 const OverviewPage = require('../pageobjects/overview.page')
-const ThankyouPage = require('../pageobjects/thankyou.page')
-const thankyouPage = require('../pageobjects/thankyou.page')
+const ThankYouPage = require('../pageobjects/thankyou.page')
 
 describe('Valid Login', () => {
     it('should login with valid credentials', async () => {
@@ -72,6 +70,10 @@ describe('Menu and items', () => {
 
 describe('Add to cart', () => {
     it('add item to the cart', async () => {
+        await browser.execute(() => {
+            localStorage.clear();
+            sessionStorage.clear();
+        });
         await browser.reloadSession()
         await LoginPage.open()
 
@@ -179,20 +181,20 @@ describe('Social media', () => {
 
 describe('Checkout', () => {
     it('checkout', async () => {
-        await browser.reloadSession()
+        await browser.execute(() => {
+            localStorage.clear();
+            sessionStorage.clear();
+        });
 
         await LoginPage.open()
         await LoginPage.fillForm('standard_user', 'secret_sauce')
         await LoginPage.login()
 
+        await expect(InventoryPage.inventoryContainer).toBeExisting()
         await InventoryPage.addToCart()
 
-        const badge = await InventoryPage.cartItemsCount
-        await expect(badge).toBeExisting()
-        await expect(badge).toHaveText('1')
+        await expect(InventoryPage.cartItemsCount).toBeExisting()
         await expect(InventoryPage.cartItemsCount).toHaveText('1')
-
-        await expect(InventoryPage.inventoryContainer).toBeExisting()
 
         const addedProductName = await InventoryPage.firstProductName.getText()
         const addedProductPrice = await InventoryPage.firstProductPrice.getText()
@@ -223,10 +225,10 @@ describe('Checkout', () => {
 
         await OverviewPage.finishClick()
 
-        await expect(ThankyouPage.ThankyouText)
+        await expect(ThankYouPage.ThankyouText)
             .toHaveText('Thank you for your order!')
 
-        await thankyouPage.backButtonClick()
+        await ThankYouPage.backButtonClick()
 
         await expect(InventoryPage.inventoryContainer).toBeExisting()
         await expect(InventoryPage.cartItemsCount).not.toBeDisplayed()
@@ -235,7 +237,11 @@ describe('Checkout', () => {
 
 describe('Empty cart', () => {
     it('error message when checkout with no products', async () => {
-        await browser.reloadSession()
+        await browser.execute(() => {
+            localStorage.clear();
+            sessionStorage.clear();
+        });
+
         await LoginPage.open()
 
         await LoginPage.fillForm('standard_user', 'secret_sauce')
