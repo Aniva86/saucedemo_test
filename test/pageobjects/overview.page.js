@@ -1,4 +1,4 @@
-const {$} = require('@wdio/globals')
+
 const Page = require('./page');
 
 class OverviewPage extends Page {
@@ -8,7 +8,7 @@ class OverviewPage extends Page {
     }
 
     get firstProductPrice() {
-        return $('.inventory_item_price')
+        return $('.inventory_item_price').getText()
     }
 
     get FinishButton() {

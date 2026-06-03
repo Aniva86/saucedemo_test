@@ -1,4 +1,4 @@
-const {browser} = require('@wdio/globals')
+
 
 /**
  * main page object containing all methods, selectors and functionality
@@ -12,4 +12,14 @@ module.exports = class Page {
     open(path) {
         return browser.url(`https://www.saucedemo.com/${path}`)
     }
+
+    async clear() {
+        await browser.execute(() => {
+            localStorage.clear();
+            sessionStorage.clear();
+        });
+    }
+
+
 }
+

@@ -1,4 +1,4 @@
-const {$} = require('@wdio/globals')
+
 const Page = require('./page');
 
 /**
@@ -49,7 +49,7 @@ class InventoryPage extends Page {
     }
 
     get firstProductName() {
-        return $('.inventory_item_name')
+        return $('.inventory_item_name').getText()
     }
 
     get cartItemsCount() {
@@ -94,7 +94,7 @@ class InventoryPage extends Page {
     }
 
     get firstProductPrice() {
-        return $('.inventory_item_price')
+        return $('.inventory_item_price').getText()
     }
 }
 
